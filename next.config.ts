@@ -4,6 +4,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  experimental: { agentUpgrade: false },
   poweredByHeader: false,
   turbopack: {
     rules: {

@@ -1,0 +1,224 @@
+/* Une seule barre pour tout le site. --h vaut l'unité du rail sur l'accueil,
+   et un pixel ailleurs : à 1440 × 900 les deux sont identiques. */
+.sh {
+  --h: 1px;
+  color: var(--color-ink);
+}
+.sh-page {
+  position: sticky;
+  top: -31px;
+  z-index: 40;
+  background: var(--color-ivory);
+  border-bottom: 1px solid var(--color-line);
+}
+.sh-hero {
+  --h: var(--u);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+}
+.sh-utility {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: calc(31 * var(--h));
+  padding-right: calc(48 * var(--h));
+  background: var(--color-bar);
+  color: #6b655d;
+  font-size: calc(13.5 * var(--h));
+}
+.sh-utility a {
+  transition: color 0.2s;
+}
+.sh-utility a:hover {
+  color: var(--color-ink);
+}
+.sh-utility a + a::before {
+  content: "|";
+  margin: 0 calc(15 * var(--h));
+  color: #a39c92;
+}
+.sh-nav {
+  position: relative;
+  height: calc(72 * var(--h));
+}
+.sh-mark {
+  position: absolute;
+  left: calc(47 * var(--h));
+  top: calc(20 * var(--h));
+  font-family: var(--font-wordmark);
+  font-weight: 500;
+  font-size: calc(23.6 * var(--h));
+  line-height: 1;
+  letter-spacing: 0.075em;
+  white-space: nowrap;
+}
+.sh-mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(-12 * var(--h)) calc(-8 * var(--h));
+}
+.sh-links {
+  position: absolute;
+  left: 50%;
+  top: calc(25 * var(--h));
+  display: flex;
+  gap: calc(42 * var(--h));
+  translate: -50% 0;
+  transform: translateX(calc(-8 * var(--h)));
+  font-size: calc(15.5 * var(--h));
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: left 0.6s var(--ease-rail);
+}
+.sh-links a {
+  position: relative;
+}
+.sh-links a::before {
+  content: "";
+  position: absolute;
+  inset: calc(-14 * var(--h)) calc(-12 * var(--h));
+}
+.sh-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-5 * var(--h));
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease-rail);
+}
+.sh-links a:hover::after,
+.sh-page .sh-links a[aria-current="page"]::after {
+  transform: none;
+}
+.sh-tools {
+  position: absolute;
+  right: calc(64 * var(--h));
+  top: calc(16 * var(--h));
+  display: flex;
+  align-items: center;
+  height: calc(40 * var(--h));
+}
+.sh-search {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--h));
+  width: calc(150 * var(--h));
+  height: calc(40 * var(--h));
+  padding-left: calc(20 * var(--h));
+  overflow: hidden;
+  border-radius: calc(20 * var(--h));
+  background: var(--color-pill);
+  color: #6a645c;
+  font-size: calc(15 * var(--h));
+  white-space: nowrap;
+  transition: width 0.6s var(--ease-rail), padding 0.6s var(--ease-rail), background-color 0.2s;
+}
+.sh-search:hover {
+  background: #e3dccf;
+}
+.sh-search svg {
+  flex: none;
+  width: calc(19 * var(--h));
+  height: calc(19 * var(--h));
+  color: #2a2420;
+}
+.sh-bag,
+.sh-menu {
+  position: relative;
+  width: calc(22 * var(--h));
+  height: calc(22 * var(--h));
+  color: var(--color-ink);
+}
+.sh-bag {
+  margin-left: calc(32 * var(--h));
+}
+.sh-bag::after,
+.sh-menu::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(44px, 200%);
+  height: max(44px, 200%);
+  translate: -50% -50%;
+}
+.sh-bag svg,
+.sh-menu svg {
+  width: 100%;
+  height: 100%;
+}
+.sh-menu {
+  display: none;
+}
+.sh-badge {
+  position: absolute;
+  left: calc(12 * var(--h));
+  top: calc(-9 * var(--h));
+  display: grid;
+  place-items: center;
+  min-width: calc(18 * var(--h));
+  height: calc(18 * var(--h));
+  padding: 0 calc(4 * var(--h));
+  border-radius: 999px;
+  background: var(--color-night);
+  color: var(--color-white);
+  font-size: calc(10.5 * var(--h));
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Le tiroir décale l'accueil : la recherche se replie, les liens se recentrent. */
+[data-cart-shift] .sh-hero .sh-search {
+  width: calc(40 * var(--h));
+  padding-left: calc(10.5 * var(--h));
+}
+[data-cart-shift] .sh-hero .sh-links {
+  left: calc(50% + 24 * var(--h));
+}
+
+@media (max-width: 1040px) and (min-width: 821px) {
+  .sh-page .sh-search {
+    width: 40px;
+    padding-left: 10.5px;
+  }
+}
+@media (max-width: 820px) {
+  .sh-utility,
+  .sh-links,
+  .sh-search {
+    display: none;
+  }
+  .sh-page {
+    top: 0;
+  }
+  .sh-page .sh-nav {
+    height: 68px;
+  }
+  .sh-mark {
+    left: calc(20 * var(--h));
+    top: calc(26 * var(--h));
+    font-size: calc(20 * var(--h));
+  }
+  .sh-page .sh-mark {
+    top: 24px;
+  }
+  .sh-tools {
+    right: calc(30 * var(--h));
+    top: calc(24 * var(--h));
+    height: calc(22 * var(--h));
+    flex-direction: row-reverse;
+    gap: calc(26 * var(--h));
+  }
+  .sh-bag {
+    margin-left: 0;
+  }
+  .sh-menu {
+    display: block;
+  }
+}

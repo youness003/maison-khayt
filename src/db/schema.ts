@@ -14,20 +14,9 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-export const SIZES = ["S", "M", "L", "XL"] as const;
-export type Size = (typeof SIZES)[number];
+import { CATEGORIES, ORDER_STATUSES, SIZES } from "./constants";
 
-export const CATEGORIES = ["Tailleur", "Manteaux", "Robes"] as const;
-export type Category = (typeof CATEGORIES)[number];
-
-export const ORDER_STATUSES = [
-  "nouvelle",
-  "confirmee",
-  "expediee",
-  "livree",
-  "annulee",
-] as const;
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export * from "./constants";
 
 export const orderStatus = pgEnum("order_status", ORDER_STATUSES);
 export const sizeEnum = pgEnum("size", SIZES);

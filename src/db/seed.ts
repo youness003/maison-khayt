@@ -9,7 +9,15 @@ export async function seedCatalogue(db: Db) {
   await db.transaction(async (tx) => {
     const created = await tx
       .insert(products)
-      .values(SEED_PRODUCTS.map(({ stock: _stock, ...product }) => product))
+      .values(SEED_PRODUCTS.map((p) => ({
+          garment: p.garment,
+          slug: p.slug,
+          name: p.name,
+          category: p.category,
+          color: p.color,
+          priceCents: p.priceCents,
+          description: p.description,
+        })))
       .onConflictDoNothing()
       .returning({ id: products.id, garment: products.garment });
     if (created.length === 0) return;

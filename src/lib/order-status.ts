@@ -1,4 +1,4 @@
-import type { OrderStatus } from "@/db/schema";
+import type { OrderStatus } from "@/db/constants";
 
 export const STATUS_LABELS: Record<OrderStatus, string> = {
   nouvelle: "Nouvelle",
