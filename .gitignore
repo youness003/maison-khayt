@@ -1,0 +1,31 @@
+# dépendances
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# tests
+/test-results/
+/playwright-report/
+/coverage/
+
+# documents de travail : le prompt du template ne doit pas être republié
+RAIL-SPEC.md
+PROMPT-*.md
+/portfolio/
+
+# divers
+.DS_Store
+*.pem
+npm-debug.log*

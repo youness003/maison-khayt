@@ -1,0 +1,8 @@
+RAIL-SPEC.md
+PROMPT-*.md
+/portfolio/
+/tests/
+/docs/
+/test-results/
+/playwright-report/
+.env*
