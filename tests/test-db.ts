@@ -11,9 +11,9 @@ const read = (file: string) =>
   existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};
 
 /** Base réservée aux tests. Refuse de démarrer si c'est aussi celle de dev ou de production. */
-export function testDatabaseUrl() {
-  const url = process.env.TEST_DATABASE_URL ?? read(".env.test.local").TEST_DATABASE_URL;
-  if (!url) throw new Error("TEST_DATABASE_URL est absente (.env.test.local).");
+export function testDatabaseUrl(name: "TEST_DATABASE_URL" | "E2E_DATABASE_URL" = "TEST_DATABASE_URL") {
+  const url = process.env[name] ?? read(".env.test.local")[name];
+  if (!url) throw new Error(`${name} est absente (.env.test.local).`);
   const local = read(".env.local");
   for (const other of [local.DATABASE_URL, local.PROD_DATABASE_URL]) {
     if (other && new URL(other).host === new URL(url).host) {
@@ -23,8 +23,8 @@ export function testDatabaseUrl() {
   return url;
 }
 
-export function openTestDb() {
-  return createDb(testDatabaseUrl());
+export function openTestDb(name?: Parameters<typeof testDatabaseUrl>[0]) {
+  return createDb(testDatabaseUrl(name));
 }
 
 export async function prepareSchema(db: Db) {
