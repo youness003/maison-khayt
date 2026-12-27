@@ -2,6 +2,8 @@
 
 Boutique en ligne complète pour une maison de mode marocaine **fictive** : une collection de huit pièces suspendue à une tringle que l’on fait défiler, un panier, une commande payée à la livraison, un suivi et une administration.
 
+**Voir le site : [maison-khayt.vercel.app](https://maison-khayt.vercel.app)**
+
 ![La tringle de l’accueil, une robe du soir tournée vers l’avant](docs/rail.jpg)
 
 > Maison Khayt est une marque fictive. Aucune commande n’est livrée et aucun paiement n’est demandé. Les commandes de plus de 7 jours sont effacées et les stocks remis à neuf chaque nuit. N’utilisez pas vos vraies coordonnées.
