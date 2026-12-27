@@ -31,7 +31,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     color: "Ivoire",
     priceCents: 249_000,
     description:
-      "Un trench long à double boutonnage, resserré à la taille par une ceinture à boucle sombre. Pattes d'épaule, poignets sanglés et bavolet au dos reprennent les codes du genre. La fente arrière libère le pas.",
+      "Un trench long à double boutonnage, resserré à la taille par une ceinture à boucle sombre. Pattes d’épaule, poignets sanglés et bavolet au dos reprennent les codes du genre. La fente arrière libère le pas.",
     stock: { S: 3, M: 5, L: 3, XL: 0 },
   },
   {
@@ -42,7 +42,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     color: "Bordeaux",
     priceCents: 129_000,
     description:
-      "Une robe longue à fines bretelles et décolleté en V, dans un satiné bordeaux profond. Le buste est ajusté, puis la jupe s'évase jusqu'à la cheville. Au dos, les bretelles se croisent sur un décolleté en pointe.",
+      "Une robe longue à fines bretelles et décolleté en V, dans un satiné bordeaux profond. Le buste est ajusté, puis la jupe s’évase jusqu’à la cheville. Au dos, les bretelles se croisent sur un décolleté en pointe.",
     stock: { S: 6, M: 8, L: 5, XL: 3 },
   },
   {
@@ -53,7 +53,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     color: "Taupe",
     priceCents: 179_000,
     description:
-      "La coupe de notre blazer à deux boutons, dans un taupe légèrement chiné. Col cranté, poches à rabat et boutons sombres aux poignets. Une couleur douce qui s'accorde aussi bien à l'ivoire qu'au bordeaux.",
+      "La coupe de notre blazer à deux boutons, dans un taupe légèrement chiné. Col cranté, poches à rabat et boutons sombres aux poignets. Une couleur douce qui s’accorde aussi bien à l’ivoire qu’au bordeaux.",
     stock: { S: 4, M: 6, L: 0, XL: 2 },
   },
   {
@@ -97,7 +97,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     color: "Bordeaux",
     priceCents: 279_000,
     description:
-      "La pièce du soir de la collection : un satiné bordeaux, un buste froncé et un décolleté plongeant. La jupe, plus ample, descend jusqu'au sol. Les bretelles croisées dessinent un dos nu en pointe.",
+      "La pièce du soir de la collection : un satiné bordeaux, un buste froncé et un décolleté plongeant. La jupe, plus ample, descend jusqu’au sol. Les bretelles croisées dessinent un dos nu en pointe.",
     stock: { S: 0, M: 3, L: 2, XL: 1 },
   },
 ];

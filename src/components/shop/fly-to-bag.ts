@@ -3,14 +3,14 @@ import { designUnit } from "@/lib/design-unit";
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Le sac visible à l'écran (l'accueil et les autres pages ont chacun le leur). */
+/** Le sac visible à l’écran (l’accueil et les autres pages ont chacun le leur). */
 function findBag() {
   return [...document.querySelectorAll<HTMLElement>("[data-bag]")].find(
     (el) => el.getClientRects().length > 0,
   );
 }
 
-/** Copie l'image affichée à sa place exacte, au-dessus de tout. */
+/** Copie l’image affichée à sa place exacte, au-dessus de tout. */
 function cloneFace(face: HTMLElement) {
   const rect = face.getBoundingClientRect();
   const computed = getComputedStyle(face);
@@ -35,7 +35,7 @@ function cloneFace(face: HTMLElement) {
   return { clone, rect };
 }
 
-/** Prépare le vol ; la fonction renvoyée le lance et se termine à l'atterrissage. */
+/** Prépare le vol ; la fonction renvoyée le lance et se termine à l’atterrissage. */
 export function prepareFlight(face: HTMLElement) {
   if (prefersReducedMotion()) return async () => {};
   const { clone, rect } = cloneFace(face);
@@ -78,7 +78,7 @@ export function bounceBag() {
     ],
     { duration: 520, easing: "ease-out" },
   );
-  // Le badge n'existe qu'après le premier ajout : on attend le rendu.
+  // Le badge n’existe qu’après le premier ajout : on attend le rendu.
   requestAnimationFrame(() =>
     bag?.querySelector("[data-badge]")?.animate(
       [{ transform: "scale(1)" }, { transform: "scale(1.45)" }, { transform: "scale(1)" }],

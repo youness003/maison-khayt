@@ -64,6 +64,11 @@
   line-height: 1.1;
   letter-spacing: -0.035em;
   white-space: nowrap;
+  transition: scale 0.6s var(--ease-rail);
+}
+/* Le tiroir ne laisse que 880 unités : le titre français y tient réduit. */
+[data-cart-shift] .rail-title {
+  scale: 0.82;
 }
 .rail-title span {
   display: inline-block;
@@ -164,13 +169,13 @@
   display: grid;
   place-items: center;
   min-width: calc(35 * var(--u));
-  height: calc(19 * var(--u));
+  height: max(19 * var(--u), 14px);
   padding: calc(3 * var(--u)) calc(6 * var(--u)) 0;
   border-radius: 2px;
   background: #f6f1e7;
   box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgb(60 45 30 / 0.18);
   color: #2a2420;
-  font-size: calc(9.6 * var(--u));
+  font-size: max(9.6 * var(--u), 7.5px);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -228,7 +233,7 @@
 }
 .rail-hint .hint {
   gap: calc(13 * var(--u));
-  font-size: calc(14.6 * var(--u));
+  font-size: max(14.6 * var(--u), 10px);
   color: #776d63;
   white-space: nowrap;
 }
@@ -243,7 +248,7 @@
   align-items: flex-start;
   justify-content: center;
   gap: calc(3 * var(--u));
-  font-size: calc(13 * var(--u));
+  font-size: max(13 * var(--u), 10.5px);
   line-height: 1.25;
   opacity: 0;
   transform: translateY(calc(6 * var(--u)));
@@ -278,6 +283,10 @@
   height: max(2px, 2 * var(--u));
   translate: -50% 0;
   background: #dcd4c8;
+  transition: bottom 0.6s var(--ease-rail);
+}
+[data-cart-shift] .rail-progress {
+  bottom: calc(34 * var(--u));
 }
 .rail-progress i {
   position: absolute;
@@ -292,7 +301,7 @@
   right: calc(48 * var(--u));
   bottom: calc(46 * var(--u));
   text-align: right;
-  font-size: calc(15.6 * var(--u));
+  font-size: max(15.6 * var(--u), 10px);
   font-weight: 600;
   line-height: 1.24;
   letter-spacing: -0.005em;
@@ -305,7 +314,7 @@
   margin-top: calc(14 * var(--u));
   padding-bottom: calc(5 * var(--u));
   border-bottom: 1px solid currentColor;
-  font-size: calc(13.4 * var(--u));
+  font-size: max(13.4 * var(--u), 10px);
   font-weight: 500;
 }
 .rail-copy a::before {
@@ -330,6 +339,8 @@
 /* ---------- Vue rapide ---------- */
 .qv {
   --s: calc(0.9 * var(--u));
+  /* Unité du panneau : celle du rail, avec un minimum lisible sur un écran très bas. */
+  --q: max(var(--u), 0.72px);
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -386,12 +397,12 @@
   position: absolute;
   left: calc(972 * var(--u));
   top: 50%;
-  width: calc(430 * var(--u));
+  width: calc(430 * var(--q));
   translate: 0 -42%;
 }
 .qv-info > * {
   opacity: 0;
-  transform: translateY(calc(10 * var(--u)));
+  transform: translateY(calc(10 * var(--q)));
 }
 .qv[data-open="true"] .qv-info > * {
   opacity: 1;
@@ -401,31 +412,31 @@
     transform 0.5s var(--ease-rail) calc(0.28s + var(--j) * 0.045s);
 }
 .qv-counter {
-  font-size: calc(12 * var(--u));
+  font-size: calc(12 * var(--q));
   letter-spacing: 0.12em;
   color: #766c60;
 }
 .qv-name {
-  margin-top: calc(12 * var(--u));
-  font-size: calc(23 * var(--u));
+  margin-top: calc(12 * var(--q));
+  font-size: calc(23 * var(--q));
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 .qv-price {
-  margin-top: calc(8 * var(--u));
-  font-size: calc(15.5 * var(--u));
+  margin-top: calc(8 * var(--q));
+  font-size: calc(15.5 * var(--q));
   font-weight: 600;
 }
 .qv-tabs {
   display: flex;
-  gap: calc(32 * var(--u));
-  margin-top: calc(28 * var(--u));
-  font-size: calc(15 * var(--u));
+  gap: calc(32 * var(--q));
+  margin-top: calc(28 * var(--q));
+  font-size: calc(15 * var(--q));
 }
 .qv-tabs button {
   position: relative;
-  padding-bottom: calc(6 * var(--u));
+  padding-bottom: calc(6 * var(--q));
   border-bottom: 2px solid transparent;
   color: #766c60;
   transition: color 0.2s, border-color 0.2s;
@@ -440,35 +451,35 @@
   color: var(--color-ink);
 }
 .qv-sizes {
-  margin-top: calc(28 * var(--u));
+  margin-top: calc(28 * var(--q));
 }
 .qv-sizes legend {
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--q));
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 .qv-sizes .size-row {
-  gap: calc(10 * var(--u));
-  margin-top: calc(12 * var(--u));
+  gap: calc(10 * var(--q));
+  margin-top: calc(12 * var(--q));
 }
 .qv-sizes .size-pill {
-  width: calc(52 * var(--u));
-  height: calc(44 * var(--u));
-  font-size: calc(14 * var(--u));
+  width: calc(52 * var(--q));
+  height: calc(44 * var(--q));
+  font-size: calc(14 * var(--q));
 }
 .qv-add {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(12 * var(--u));
+  gap: calc(12 * var(--q));
   width: 100%;
-  height: calc(58 * var(--u));
-  margin-top: calc(26 * var(--u));
+  height: calc(58 * var(--q));
+  margin-top: calc(26 * var(--q));
   border-radius: 999px;
   background: var(--color-night);
   color: var(--color-white);
-  font-size: calc(16 * var(--u));
+  font-size: calc(16 * var(--q));
   font-weight: 600;
 }
 .qv-add:hover:not([aria-disabled="true"]) {
@@ -478,37 +489,37 @@
   background: #736d67;
 }
 .qv-add .spinner {
-  width: calc(16 * var(--u));
-  height: calc(16 * var(--u));
+  width: calc(16 * var(--q));
+  height: calc(16 * var(--q));
 }
 .qv-meta {
   display: flex;
   justify-content: space-between;
-  gap: calc(16 * var(--u));
-  margin-top: calc(22 * var(--u));
-  padding-top: calc(16 * var(--u));
+  gap: calc(16 * var(--q));
+  margin-top: calc(22 * var(--q));
+  padding-top: calc(16 * var(--q));
   border-top: 1px solid var(--color-line);
-  font-size: calc(13.5 * var(--u));
+  font-size: calc(13.5 * var(--q));
 }
 .qv-error {
-  margin-top: calc(12 * var(--u));
+  margin-top: calc(12 * var(--q));
   color: var(--color-alert);
-  font-size: calc(13.5 * var(--u));
+  font-size: calc(13.5 * var(--q));
   line-height: 1.4;
 }
 .qv-close {
   position: absolute;
-  right: calc(28 * var(--u));
-  top: calc(22 * var(--u));
+  right: calc(28 * var(--q));
+  top: calc(22 * var(--q));
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: calc(8 * var(--u));
-  height: calc(32 * var(--u));
-  padding: 0 calc(13 * var(--u));
+  gap: calc(8 * var(--q));
+  height: calc(32 * var(--q));
+  padding: 0 calc(13 * var(--q));
   border: 1.5px solid var(--color-ink);
   background: var(--color-ivory);
-  font-size: calc(14 * var(--u));
+  font-size: calc(14 * var(--q));
   font-weight: 500;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -551,6 +562,11 @@
     left: calc(20 * var(--u));
     bottom: calc(150 * var(--u));
     width: calc(350 * var(--u));
+    height: calc(18 * var(--u));
+  }
+  /* Une robe retournée descend jusqu’ici : son nom se place plus bas, à côté du texte. */
+  .rail-hint .label {
+    top: calc(84 * var(--u));
     height: calc(34 * var(--u));
   }
   .rail-hint .hint {

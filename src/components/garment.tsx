@@ -6,7 +6,7 @@ type FaceProps = {
   garment: number;
   view: View;
   className?: string;
-  /** Texte lu par les lecteurs d'écran. Sans lui, l'image est décorative. */
+  /** Texte lu par les lecteurs d’écran. Sans lui, l’image est décorative. */
   label?: string;
   /** Vue rapide : face visible ou non (fondu en CSS). */
   shown?: boolean;
@@ -14,7 +14,7 @@ type FaceProps = {
 
 /**
  * Un vêtement recadré dans sa planche, accroché par le crochet au centre haut du
- * parent. L'échelle vient de la variable CSS --s (longueur pour un pixel de planche).
+ * parent. L’échelle vient de la variable CSS --s (longueur pour un pixel de planche).
  */
 export function Face({ garment, view, className = "", label, shown }: FaceProps) {
   const { y, height, hookX } = crop(garment, view);

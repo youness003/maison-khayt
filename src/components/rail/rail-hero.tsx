@@ -49,7 +49,7 @@ export function RailHero() {
       return [{ ...found, repeat }];
     });
   }, [catalogue]);
-  // La tringle n'est reconstruite que si la liste des vêtements change vraiment.
+  // La tringle n’est reconstruite que si la liste des vêtements change vraiment.
   const signature = pieces.map((piece) => piece.product.garment).join();
 
   const [shown, setShown] = useState<Shown | null>(null);
@@ -225,7 +225,7 @@ export function RailHero() {
               data-product={product.slug}
               aria-label={`${product.name}, ${formatPrice(product.priceCents)}`}
               aria-haspopup="dialog"
-              // Vingt cintres mais huit pièces : chacune n'est annoncée qu'une fois.
+              // Vingt cintres mais huit pièces : chacune n’est annoncée qu’une fois.
               aria-hidden={repeat || undefined}
               tabIndex={repeat ? -1 : undefined}
               onPointerEnter={(event) => {
@@ -259,7 +259,7 @@ export function RailHero() {
         <div ref={hintRef} className="rail-hint rail-foot">
           <p className="hint">
             <span className="hint-mouse">Survolez une pièce · cliquez pour la voir de près</span>
-            <span className="hint-touch">Touchez une pièce · touchez encore pour l&apos;ouvrir</span>
+            <span className="hint-touch">Touchez une pièce · touchez encore pour l’ouvrir</span>
           </p>
           <p className="label" aria-hidden="true">
             <b />

@@ -23,7 +23,7 @@ export function CartDrawer() {
   const open = panel === "cart";
   const ref = useRef<HTMLElement>(null);
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
-  // Seul l'accueil, sur grand écran, se décale. Ailleurs le tiroir passe par-dessus.
+  // Seul l’accueil, sur grand écran, se décale. Ailleurs le tiroir passe par-dessus.
   const shift = usePathname() === "/" && wide;
 
   useOverlay(open, ref, closePanel, { lock: !shift });

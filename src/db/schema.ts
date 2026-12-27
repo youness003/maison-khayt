@@ -66,7 +66,7 @@ export const orders = pgTable(
   {
     id: serial("id").primaryKey(),
     reference: text("reference").notNull().unique(),
-    /** 256 bits aléatoires : seul moyen d'ouvrir la page de confirmation. */
+    /** 256 bits aléatoires : seul moyen d’ouvrir la page de confirmation. */
     token: text("token").notNull().unique(),
     idempotencyKey: uuid("idempotency_key").notNull().unique(),
     status: orderStatus("status").notNull().default("nouvelle"),
@@ -101,7 +101,7 @@ export const orderItems = pgTable(
     variantId: integer("variant_id").references(() => variants.id, {
       onDelete: "set null",
     }),
-    /** Copies faites à l'achat : modifier le catalogue ne réécrit pas l'historique. */
+    /** Copies faites à l’achat : modifier le catalogue ne réécrit pas l’historique. */
     productName: text("product_name").notNull(),
     garment: smallint("garment").notNull(),
     size: sizeEnum("size").notNull(),
@@ -115,7 +115,7 @@ export const orderItems = pgTable(
 );
 
 export const rateLimits = pgTable("rate_limits", {
-  /** Action + empreinte HMAC de l'IP : l'adresse elle-même n'est jamais stockée. */
+  /** Action + empreinte HMAC de l’IP : l’adresse elle-même n’est jamais stockée. */
   key: text("key").primaryKey(),
   count: integer("count").notNull(),
   resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),

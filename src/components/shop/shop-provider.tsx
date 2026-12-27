@@ -74,7 +74,7 @@ export function ShopProvider({
   const closePanel = useCallback(() => setPanel(null), []);
 
   const announce = useCallback((text: string) => {
-    // Vider d'abord : un même message répété est ainsi relu.
+    // Vider d’abord : un même message répété est ainsi relu.
     setMessage("");
     window.setTimeout(() => setMessage(text), 60);
   }, []);

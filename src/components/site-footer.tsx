@@ -32,7 +32,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-bar">
-      <div className="mx-auto max-w-[1344px] px-5 pb-10 pt-14 md:px-12 md:pt-20">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 md:px-12 md:pt-20">
         <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <p className="font-wordmark text-[26px] leading-none tracking-[0.075em] sm:col-span-3 lg:col-span-1">
             MAISON KHAYT

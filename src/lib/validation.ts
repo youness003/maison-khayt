@@ -60,7 +60,7 @@ export const customerSchema = z
 export type CustomerInput = z.input<typeof customerSchema>;
 export type CustomerField = keyof CustomerInput;
 
-/** Un prix envoyé par le navigateur n'a pas de place ici : Zod l'écarte. */
+/** Un prix envoyé par le navigateur n’a pas de place ici : Zod l’écarte. */
 export const placeOrderSchema = z.object({
   idempotencyKey: z.uuid(),
   customer: customerSchema,

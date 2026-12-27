@@ -13,7 +13,7 @@ export type Totals = {
   subtotalCents: number;
   shippingCents: number;
   totalCents: number;
-  /** Ce qu'il manque pour la livraison offerte (0 si elle est acquise). */
+  /** Ce qu’il manque pour la livraison offerte (0 si elle est acquise). */
   untilFreeShippingCents: number;
 };
 

@@ -5,7 +5,7 @@ import { Pool } from "pg";
 import * as schema from "./schema";
 
 /**
- * `pg` (TCP) plutôt que le pilote HTTP de Neon : la commande a besoin d'une vraie
+ * `pg` (TCP) plutôt que le pilote HTTP de Neon : la commande a besoin d’une vraie
  * transaction interactive, avec verrou de ligne et ROLLBACK.
  */
 export function createDb(connectionString: string) {

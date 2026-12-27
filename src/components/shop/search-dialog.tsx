@@ -34,7 +34,8 @@ export function SearchDialog() {
         aria-label="Rechercher une pièce"
         inert={!open}
         tabIndex={-1}
-        className={`fixed inset-x-0 top-0 z-70 flex max-h-dvh flex-col border-b border-line bg-paper transition-[transform,visibility] duration-500 ease-rail ${open ? "visible" : "invisible -translate-y-full"}`}
+        className="sheet"
+        data-open={open}
       >
         <form
           role="search"

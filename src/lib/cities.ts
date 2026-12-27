@@ -7,7 +7,7 @@ export const CITIES = [
   "El Kelaâ des Sraghna", "Errachidia", "Essaouira", "Fès", "Figuig", "Fnideq",
   "Fquih Ben Salah", "Guelmim", "Guercif", "Ifrane", "Imouzzer Kandar", "Inezgane",
   "Jerada", "Kénitra", "Khémisset", "Khénifra", "Khouribga", "Ksar El Kébir",
-  "Laâyoune", "Larache", "Marrakech", "Martil", "M'diq", "Meknès", "Midelt",
+  "Laâyoune", "Larache", "Marrakech", "Martil", "M’diq", "Meknès", "Midelt",
   "Mohammédia", "Nador", "Ouarzazate", "Ouazzane", "Oued Zem", "Oujda", "Rabat",
   "Safi", "Salé", "Sefrou", "Settat", "Sidi Bennour", "Sidi Ifni", "Sidi Kacem",
   "Sidi Slimane", "Skhirat", "Tan-Tan", "Tanger", "Taourirt", "Taroudant", "Taza",

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 /**
  * Content-Security-Policy avec un nonce neuf à chaque requête : un script injecté
- * dans la page ne peut pas s'exécuter. L'accès à /admin n'est PAS décidé ici, mais
+ * dans la page ne peut pas s’exécuter. L’accès à /admin n’est PAS décidé ici, mais
  * dans chaque page et chaque action (voir lib/auth.ts).
  */
 export function proxy(request: NextRequest) {

@@ -21,7 +21,7 @@ export function CartLines() {
           <p>
             {missing.length > 1
               ? `${missing.length} pièces de votre panier ne sont plus en vente.`
-              : "Une pièce de votre panier n'est plus en vente."}
+              : "Une pièce de votre panier n’est plus en vente."}
           </p>
           <button
             type="button"
@@ -38,9 +38,9 @@ export function CartLines() {
           return (
             <li
               key={variantId}
-              className="drawer-row grid grid-cols-[76px_1fr_auto] gap-x-[18px] border-b border-[#ece6dc] pb-[18px] pt-4"
+              className="drawer-row grid grid-cols-[76px_minmax(0,1fr)_auto] gap-x-[18px] border-b border-[#ece6dc] pb-[18px] pt-4"
             >
-              <Link href={`/produit/${product.slug}`} tabIndex={-1} aria-hidden="true">
+              <Link href={`/produit/${product.slug}`} tabIndex={-1} aria-hidden="true" className="row-span-2">
                 <Thumb garment={product.garment} />
               </Link>
               <div>
@@ -52,6 +52,11 @@ export function CartLines() {
                   <br />
                   {formatPrice(product.priceCents)}
                 </p>
+              </div>
+              <p className="text-[16px] font-semibold tabular-nums">
+                {formatPrice(product.priceCents * quantity)}
+              </p>
+              <div className="col-span-2 col-start-2">
                 <div className="mt-2.5 flex items-center gap-2">
                   <QuantityStepper
                     label={`Quantité, ${product.name} taille ${variant.size}`}
@@ -72,7 +77,7 @@ export function CartLines() {
                   <p role="alert" className="mt-2 text-[14px] leading-snug text-alert">
                     {variant.stock === 0
                       ? "Cette taille est épuisée. Supprimez-la pour continuer. "
-                      : `Il n'en reste que ${variant.stock}. `}
+                      : `Il n’en reste que ${variant.stock}. `}
                     {variant.stock > 0 && (
                       <button
                         type="button"
@@ -85,9 +90,6 @@ export function CartLines() {
                   </p>
                 )}
               </div>
-              <p className="text-[16px] font-semibold tabular-nums">
-                {formatPrice(product.priceCents * quantity)}
-              </p>
             </li>
           );
         })}

@@ -20,7 +20,7 @@ import type { PlaceOrderInput } from "./validation";
 
 export type Shortage = {
   variantId: number;
-  /** Null si la pièce n'est plus en vente. */
+  /** Null si la pièce n’est plus en vente. */
   name: string | null;
   size: string | null;
   available: number;
@@ -48,7 +48,7 @@ export function createReference() {
 export async function placeOrder(db: Db, input: PlaceOrderInput): Promise<PlaceOrderResult> {
   try {
     return await db.transaction(async (tx) => {
-      // Deux envois de la même commande passent l'un après l'autre : le second
+      // Deux envois de la même commande passent l’un après l’autre : le second
       // retrouve la commande créée par le premier.
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${input.idempotencyKey}, 0))`,
@@ -87,7 +87,7 @@ export async function placeOrder(db: Db, input: PlaceOrderInput): Promise<PlaceO
           shortages.push({ variantId: line.variantId, name: null, size: null, available: 0 });
           continue;
         }
-        // La condition de stock est dans l'UPDATE : la base arbitre, pas le code.
+        // La condition de stock est dans l’UPDATE : la base arbitre, pas le code.
         const [updated] = await tx
           .update(variants)
           .set({ stock: sql`${variants.stock} - ${line.quantity}` })
@@ -200,7 +200,7 @@ export async function changeOrderStatus(
   next: OrderStatus,
 ): Promise<StatusResult> {
   return db.transaction(async (tx) => {
-    // Verrou de ligne : deux annulations simultanées ne rendent le stock qu'une fois.
+    // Verrou de ligne : deux annulations simultanées ne rendent le stock qu’une fois.
     const [order] = await tx
       .select({ status: orders.status, stockReturned: orders.stockReturned })
       .from(orders)
@@ -246,7 +246,7 @@ export async function resetDemo(db: Db) {
       .where(lt(orders.createdAt, sql`now() - make_interval(days => ${ORDER_RETENTION_DAYS})`))
       .returning({ id: orders.id });
     await restoreSeedStock(tx);
-    // Le stock vient d'être rendu en bloc : annuler ensuite une commande restante
+    // Le stock vient d’être rendu en bloc : annuler ensuite une commande restante
     // ne doit pas le rendre une deuxième fois.
     await tx.update(orders).set({ stockReturned: true }).where(eq(orders.stockReturned, false));
     await tx.delete(rateLimits).where(lt(rateLimits.resetAt, sql`now()`));

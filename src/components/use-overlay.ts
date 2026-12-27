@@ -25,7 +25,7 @@ function lockScroll() {
 
 /**
  * Comportement commun aux fenêtres et aux volets : le focus y entre, y reste, et
- * retourne d'où il vient ; Échap ferme.
+ * retourne d’où il vient ; Échap ferme.
  */
 export function useOverlay(
   open: boolean,
@@ -66,12 +66,12 @@ export function useOverlay(
       document.removeEventListener("keydown", onKeyDown);
       unlock?.();
       const target = returnFocus?.() ?? opener;
-      // Ne vole pas le focus s'il est déjà parti ailleurs.
+      // Ne vole pas le focus s’il est déjà parti ailleurs.
       if (root.contains(document.activeElement) || document.activeElement === document.body) {
         target?.focus({ preventScroll: true });
       }
     };
-    // onClose et returnFocus sont lus à l'ouverture : les fonctions passées sont stables.
+    // onClose et returnFocus sont lus à l’ouverture : les fonctions passées sont stables.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, lock]);
 }

@@ -29,7 +29,7 @@ type SearchParams = Record<string, string | string[] | undefined>;
 const list = (value: string | string[] | undefined) =>
   value === undefined ? [] : Array.isArray(value) ? value : [value];
 
-/** L'URL vient du visiteur : toute valeur inconnue est ignorée. */
+/** L’URL vient du visiteur : toute valeur inconnue est ignorée. */
 export function parseFilters(params: SearchParams, colors: string[]): Filters {
   const one = (key: string, allowed: readonly string[]) =>
     allowed.find((value) => value === list(params[key])[0]) ?? null;

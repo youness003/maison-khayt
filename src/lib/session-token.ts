@@ -8,7 +8,7 @@ function secret() {
   return value;
 }
 
-/** Change avec le compte : modifier l'e-mail ou le mot de passe ferme les sessions. */
+/** Change avec le compte : modifier l’e-mail ou le mot de passe ferme les sessions. */
 function accountVersion() {
   return createHash("sha256")
     .update(`${process.env.ADMIN_EMAIL}\n${process.env.ADMIN_PASSWORD_HASH}`)

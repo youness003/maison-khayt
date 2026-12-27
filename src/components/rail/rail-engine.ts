@@ -9,7 +9,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 const loaded = new Map<View, Promise<void>>();
 
-/** Une promesse par planche, tenue quand l'image est chargée et décodée. */
+/** Une promesse par planche, tenue quand l’image est chargée et décodée. */
 export function loadSheet(view: View) {
   let promise = loaded.get(view);
   if (!promise) {
@@ -50,8 +50,8 @@ type Elements = {
 
 /**
  * Moteur du rail. La position de défilement de la page est la seule source de
- * vérité : la molette, le glisser, l'élan et les flèches déplacent la page, et la
- * boucle ci-dessous fait suivre la tringle. Aucun état React n'est touché ici.
+ * vérité : la molette, le glisser, l’élan et les flèches déplacent la page, et la
+ * boucle ci-dessous fait suivre la tringle. Aucun état React n’est touché ici.
  */
 export class RailEngine {
   private readonly abort = new AbortController();
@@ -352,7 +352,7 @@ export class RailEngine {
     this.scrollRailTo((start + index * gap) * this.u - this.width / 2);
   }
 
-  /** Position du crochet à l'écran et hauteur de la face visible. */
+  /** Position du crochet à l’écran et hauteur de la face visible. */
   originOf(index: number, garment: number): Origin {
     const { root, front } = this.pieces[index];
     const hook = root.getBoundingClientRect();
@@ -368,7 +368,7 @@ export class RailEngine {
     if (piece) piece.root.style.visibility = hidden ? "hidden" : "";
   }
 
-  /** La pièce retrouve son crochet après l'ajout au panier. */
+  /** La pièce retrouve son crochet après l’ajout au panier. */
   rehang(index: number) {
     const piece = this.pieces[index];
     if (!piece) return;

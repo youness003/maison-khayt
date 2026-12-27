@@ -84,7 +84,7 @@ export function QuickView({ shown, fallback, open, setOpen, engineRef, busyRef }
     image.style.setProperty("--s", `${Math.min(0.46 * u, room / tallest(garment, ["front", "back"]))}px`);
   }, []);
 
-  /** Transformation qui pose l'image sur la pièce de la tringle. */
+  /** Transformation qui pose l’image sur la pièce de la tringle. */
   const poseOn = useCallback((origin: Origin) => {
     const image = imageRef.current!;
     const height = image.querySelector<HTMLElement>('[data-view="front"]')!.offsetHeight;
@@ -146,7 +146,7 @@ export function QuickView({ shown, fallback, open, setOpen, engineRef, busyRef }
 
   useOverlay(open, dialogRef, close, {
     returnFocus: () => {
-      // Les cintres répétés sont cachés aux lecteurs d'écran : on vise la première occurrence.
+      // Les cintres répétés sont cachés aux lecteurs d’écran : on vise la première occurrence.
       const slug = product?.slug;
       return document.querySelector<HTMLElement>(`.rail-hit[data-product="${slug}"]:not([aria-hidden])`);
     },
@@ -160,7 +160,7 @@ export function QuickView({ shown, fallback, open, setOpen, engineRef, busyRef }
     if (busyRef.current || !shown || !product || !variant) return;
     const inCart = cartStore.get().find((l) => l.variantId === variant.id)?.quantity ?? 0;
     if (inCart >= Math.min(variant.stock, MAX_QUANTITY)) {
-      setError(`Vous avez déjà ${inCart} pièce${inCart > 1 ? "s" : ""} en taille ${variant.size} : c'est tout ce qu'il nous reste.`);
+      setError(`Vous avez déjà ${inCart} pièce${inCart > 1 ? "s" : ""} en taille ${variant.size} : c’est tout ce qu’il nous reste.`);
       return;
     }
     setError("");

@@ -16,7 +16,7 @@ export type CatalogueProduct = {
   variants: CatalogueVariant[];
 };
 
-/** Tous les produits visibles, dans l'ordre de la collection. */
+/** Tous les produits visibles, dans l’ordre de la collection. */
 export async function getCatalogue(db: Db): Promise<CatalogueProduct[]> {
   const rows = await db
     .select({
