@@ -2,6 +2,8 @@ RAIL-SPEC.md
 PROMPT-*.md
 /portfolio/
 /tests/
+/playwright.config.ts
+/vitest.config.mts
 /docs/
 /test-results/
 /playwright-report/
