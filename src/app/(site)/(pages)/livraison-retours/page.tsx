@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ProsePage } from "@/components/prose-page";
 import { FREE_SHIPPING_FROM_CENTS, formatPrice, SHIPPING_CENTS } from "@/lib/money";
+import { MAX_PIECES } from "@/lib/validation";
 
 export const metadata: Metadata = {
   title: "Livraison & retours",
@@ -20,7 +21,8 @@ export default function ShippingPage() {
         <h2>Combien coûte la livraison ?</h2>
         <p>
           {formatPrice(SHIPPING_CENTS)}, quelle que soit la ville. Elle est offerte dès{" "}
-          {formatPrice(FREE_SHIPPING_FROM_CENTS)} d’achat.
+          {formatPrice(FREE_SHIPPING_FROM_CENTS)} d’achat. Une commande contient {MAX_PIECES} pièces au
+          maximum.
         </p>
       </section>
       <section>

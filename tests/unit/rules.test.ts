@@ -75,6 +75,16 @@ describe("validation", () => {
     expect(parsed).not.toHaveProperty("totalCents");
     expect(parsed.lines).toEqual([{ variantId: 1, quantity: 1 }]);
   });
+  it("limite une commande à 10 pièces, toutes tailles confondues", () => {
+    const order = (...quantities: number[]) => ({
+      idempotencyKey: crypto.randomUUID(),
+      customer,
+      lines: quantities.map((quantity, index) => ({ variantId: index + 1, quantity })),
+    });
+    expect(placeOrderSchema.safeParse(order(8, 2)).success).toBe(true);
+    const refused = placeOrderSchema.safeParse(order(8, 3));
+    expect(fieldErrors(refused.error!)).toEqual({ lines: "10 pièces au maximum par commande." });
+  });
   it.each([0, -1, 1.5, 9, Number.NaN])("refuse la quantité %s", (quantity) => {
     const input = { idempotencyKey: crypto.randomUUID(), customer, lines: [{ variantId: 1, quantity }] };
     expect(placeOrderSchema.safeParse(input).success).toBe(false);

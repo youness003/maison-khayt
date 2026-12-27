@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { cartStore } from "@/lib/cart-store";
 import { formatPrice, FREE_SHIPPING_FROM_CENTS } from "@/lib/money";
-import { MAX_QUANTITY } from "@/lib/validation";
+import { MAX_PIECES, MAX_QUANTITY } from "@/lib/validation";
 
 import { Thumb } from "../garment";
 import { TrashIcon } from "../icons";
@@ -13,9 +13,14 @@ import { useShop } from "./shop-provider";
 
 /** Lignes du panier, partagées par le tiroir et la page de commande. */
 export function CartLines() {
-  const { lines, missing } = useShop();
+  const { lines, missing, excess } = useShop();
   return (
     <>
+      {excess > 0 && (
+        <p role="alert" className="my-4 rounded-md bg-tag p-4 text-[14px] leading-relaxed">
+          Une commande contient {MAX_PIECES} pièces au maximum. Retirez-en {excess} pour continuer.
+        </p>
+      )}
       {missing.length > 0 && (
         <div role="alert" className="my-4 rounded-md bg-tag p-4 text-[14px] leading-relaxed">
           <p>

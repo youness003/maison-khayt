@@ -4,6 +4,8 @@ import { CITIES, OTHER_CITY } from "./cities";
 import { normalizePhone } from "./phone";
 
 export const MAX_QUANTITY = 8;
+/** Toutes tailles confondues : une seule commande ne peut pas vider la boutique. */
+export const MAX_PIECES = 10;
 
 export const cartLineSchema = z.object({
   variantId: z.number().int().positive().max(2_147_483_647),
@@ -71,6 +73,10 @@ export const placeOrderSchema = z.object({
     .refine(
       (lines) => new Set(lines.map((l) => l.variantId)).size === lines.length,
       "Une même pièce apparaît deux fois.",
+    )
+    .refine(
+      (lines) => lines.reduce((sum, l) => sum + l.quantity, 0) <= MAX_PIECES,
+      `${MAX_PIECES} pièces au maximum par commande.`,
     ),
 });
 

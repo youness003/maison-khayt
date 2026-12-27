@@ -19,7 +19,7 @@ const subscribeWide = (notify: () => void) => {
 };
 
 export function CartDrawer() {
-  const { panel, closePanel, lines, missing, count, totals } = useShop();
+  const { panel, closePanel, lines, missing, count, excess, totals } = useShop();
   const open = panel === "cart";
   const ref = useRef<HTMLElement>(null);
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
@@ -34,7 +34,8 @@ export function CartDrawer() {
   }, [open, shift]);
 
   const empty = lines.length === 0 && missing.length === 0;
-  const blocked = lines.length === 0 || missing.length > 0 || lines.some((l) => l.quantity > l.variant.stock);
+  const blocked =
+    lines.length === 0 || missing.length > 0 || excess > 0 || lines.some((l) => l.quantity > l.variant.stock);
 
   return (
     <>

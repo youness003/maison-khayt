@@ -121,6 +121,19 @@ test("deux commandes simultanées pour la dernière pièce : une seule passe", a
   await Promise.all(buyers.map((page) => page.context().close()));
 });
 
+test("au-delà de 10 pièces, le panier demande d'en retirer", async ({ page, db }) => {
+  const [m, l] = [await variantOf(db, "robe-fluide-nacre", "M"), await variantOf(db, "robe-fluide-nacre", "L")];
+  await page.addInitScript(
+    (lines) => localStorage.setItem("khayt.panier", JSON.stringify(lines)),
+    [{ variantId: m.id, quantity: 7 }, { variantId: l.id, quantity: 4 }],
+  );
+  await page.goto("/commande");
+  await expect(page.getByText("Une commande contient 10 pièces au maximum. Retirez-en 1 pour continuer.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ajustez votre panier pour commander" })).toBeDisabled();
+  await page.getByRole("button", { name: "Retirer une pièce" }).first().click();
+  await expect(page.getByRole("button", { name: "Confirmer la commande" })).toBeEnabled();
+});
+
 test("un double clic ne crée qu'une commande", async ({ page, db }) => {
   const before = await variantOf(db, "blazer-taupe", "M");
   await putInCart(page, before.id);

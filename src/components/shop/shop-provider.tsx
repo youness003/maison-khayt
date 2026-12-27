@@ -15,6 +15,7 @@ import {
 import { cartStore, type CartLine } from "@/lib/cart-store";
 import type { CatalogueProduct, CatalogueVariant } from "@/lib/catalogue";
 import { computeTotals, type Totals } from "@/lib/money";
+import { MAX_PIECES } from "@/lib/validation";
 
 export type ResolvedLine = CartLine & { product: CatalogueProduct; variant: CatalogueVariant };
 type Panel = "cart" | "search" | "menu" | null;
@@ -26,6 +27,8 @@ type Shop = {
   /** Pièces du panier qui ne sont plus en vente. */
   missing: number[];
   count: number;
+  /** Pièces à retirer pour respecter la limite par commande. */
+  excess: number;
   totals: Totals;
   panel: Panel;
   openPanel: (panel: Exclude<Panel, null>) => void;
@@ -100,12 +103,14 @@ export function ShopProvider({
       if (found) lines.push({ ...line, ...found });
       else missing.push(line.variantId);
     }
+    const count = lines.reduce((sum, line) => sum + line.quantity, 0);
     return {
       catalogue,
       refresh,
       lines,
       missing,
-      count: lines.reduce((sum, line) => sum + line.quantity, 0),
+      count,
+      excess: Math.max(0, count - MAX_PIECES),
       totals: computeTotals(
         lines.map((l) => ({ unitPriceCents: l.product.priceCents, quantity: l.quantity })),
       ),

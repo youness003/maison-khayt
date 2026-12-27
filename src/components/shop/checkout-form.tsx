@@ -29,7 +29,7 @@ function describe(shortage: Shortage) {
 }
 
 export function CheckoutForm() {
-  const { lines, missing, totals, refresh } = useShop();
+  const { lines, missing, excess, totals, refresh } = useShop();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
@@ -108,7 +108,7 @@ export function CheckoutForm() {
           ),
         );
         if (Object.keys(customerErrors).length > 0) showErrors(customerErrors);
-        else showProblem(["Votre panier n’a pas pu être lu. Rechargez la page."]);
+        else showProblem([response.errors.lines ?? "Votre panier n’a pas pu être lu. Rechargez la page."]);
       }
     } catch {
       setState("idle");
@@ -131,7 +131,7 @@ export function CheckoutForm() {
     );
   }
 
-  const blocked = missing.length > 0 || lines.some((l) => l.quantity > l.variant.stock);
+  const blocked = missing.length > 0 || excess > 0 || lines.some((l) => l.quantity > l.variant.stock);
   const busy = state !== "idle";
   const text = (field: CustomerField) => ({
     name: field,
