@@ -2,7 +2,10 @@ import { attachDatabasePool } from "@vercel/functions";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
+import { hideValuesInErrors } from "./safe-errors";
 import * as schema from "./schema";
+
+hideValuesInErrors();
 
 /**
  * `pg` (TCP) plutôt que le pilote HTTP de Neon : la commande a besoin d’une vraie
