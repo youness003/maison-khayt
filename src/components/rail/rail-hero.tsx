@@ -237,8 +237,11 @@ export function RailHero() {
                 }
               }}
               onFocus={(event) => {
+                const { returning } = event.currentTarget.dataset;
+                delete event.currentTarget.dataset.returning;
                 if (!event.currentTarget.matches(":focus-visible")) return;
-                engineRef.current?.reveal(index);
+                if (returning === undefined) engineRef.current?.reveal(index);
+                else if (returning !== String(index)) return;
                 engineRef.current?.setHover(index);
               }}
               onBlur={() => {

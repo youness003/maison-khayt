@@ -30,7 +30,7 @@ const SIZE_GUIDE = [
 
 export function ProductView({ product: initial }: { product: CatalogueProduct }) {
   const { catalogue, announce } = useShop();
-  // Le catalogue partagé est relu à chaque ouverture du panier : son stock est plus frais.
+  // Le catalogue partagé est relu à chaque page et à chaque ouverture du panier.
   const product = catalogue.find((p) => p.id === initial.id) ?? initial;
   const [view, setView] = useState<View>("front");
   const [choice, setChoice] = useState<number | null>(null);

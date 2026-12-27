@@ -28,7 +28,7 @@ export default async function ThankYouPage({ params }: PageProps<"/commande/merc
       </p>
       <p
         data-testid="reference"
-        className="mt-6 inline-block bg-tag px-5 py-3 text-[24px] font-semibold tracking-[0.06em] tabular-nums"
+        className="mt-6 inline-block bg-tag px-5 py-3 text-[24px] font-semibold tracking-[0.06em]"
       >
         {order.reference}
       </p>
@@ -61,7 +61,8 @@ export default async function ThankYouPage({ params }: PageProps<"/commande/merc
         </div>
       </dl>
       <p className="mt-8 text-[16px] leading-relaxed text-[#4f473e]">
-        Pour {order.fullName}, à {order.city}. Téléphone : {formatPhone(order.phone)}.
+        Pour {order.fullName}, à {order.city}. Téléphone :{" "}
+        <span className="whitespace-nowrap">{formatPhone(order.phone)}</span>.
       </p>
       <p className="mt-6 rounded-md bg-tag p-4 text-[15px] leading-relaxed">
         Site de démonstration : aucune commande ne sera livrée. Celle-ci sera effacée automatiquement après

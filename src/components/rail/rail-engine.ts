@@ -365,7 +365,9 @@ export class RailEngine {
 
   setHidden(index: number, hidden: boolean) {
     const piece = this.pieces[index];
-    if (piece) piece.root.style.visibility = hidden ? "hidden" : "";
+    if (!piece) return;
+    // Le bouton reste en place : il doit pouvoir reprendre le focus pendant le vol de retour.
+    piece.drop.style.visibility = piece.shadow.style.visibility = hidden ? "hidden" : "";
   }
 
   /** La pièce retrouve son crochet après l’ajout au panier. */

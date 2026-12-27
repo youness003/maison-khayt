@@ -148,7 +148,10 @@ export function QuickView({ shown, fallback, open, setOpen, engineRef, busyRef }
     returnFocus: () => {
       // Les cintres répétés sont cachés aux lecteurs d’écran : on vise la première occurrence.
       const slug = product?.slug;
-      return document.querySelector<HTMLElement>(`.rail-hit[data-product="${slug}"]:not([aria-hidden])`);
+      const hit = document.querySelector<HTMLElement>(`.rail-hit[data-product="${slug}"]:not([aria-hidden])`);
+      // Le retour du focus ne doit pas faire courir la tringle (voir onFocus dans rail-hero).
+      if (hit) hit.dataset.returning = String(shown?.index);
+      return hit;
     },
   });
 

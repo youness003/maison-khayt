@@ -83,7 +83,9 @@ export function ShopProvider({
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
     closePanel();
-  }, [pathname, closePanel]);
+    // La mise en page survit aux navigations : on relit prix et stocks à chaque page.
+    void refresh();
+  }, [pathname, closePanel, refresh]);
 
   const value = useMemo<Shop>(() => {
     const index = new Map(
