@@ -1,8 +1,9 @@
-const formatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+const whole = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const exact = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** 189000 → « 1 890 DH » (espaces insécables, pour ne jamais couper un prix). */
+/** 189000 → « 1 890 DH », 245050 → « 2 450,50 DH » (espaces insécables, pour ne jamais couper un prix). */
 export function formatPrice(cents: number) {
-  const amount = formatter.format(cents / 100).replace(/\s/g, "\u00a0");
+  const amount = (cents % 100 === 0 ? whole : exact).format(cents / 100).replace(/\s/g, "\u00a0");
   return `${amount}\u00a0DH`;
 }
 

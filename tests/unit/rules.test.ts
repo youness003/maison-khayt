@@ -35,6 +35,7 @@ describe("totaux et livraison", () => {
   });
   it("affiche les prix à la française", () => {
     expect(formatPrice(189_000)).toBe("1\u00a0890\u00a0DH");
+    expect(formatPrice(245_050)).toBe("2\u00a0450,50\u00a0DH");
   });
 });
 
